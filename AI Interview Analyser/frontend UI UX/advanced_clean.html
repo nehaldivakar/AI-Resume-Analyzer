@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Pro - Resume & Interview Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-p1h8eCGXNqNlfUEk84+3w3r7hQf5Vs6bdSmv3B8b5oYQ2etMZp+T4o6dfUNq7on1rEj1y7WKGjL0p7x0Q4Rj/Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --bg: #080c1a;
+            --surface: rgba(255,255,255,0.08);
+            --border: rgba(255,255,255,0.12);
+            --text: #eef2ff;
+            --muted: #94a3b8;
+            --primary: #7c3aed;
+            --secondary: #ec4899;
+            --success: #22c55e;
+            --danger: #f43f5e;
+        }
+        * { box-sizing:border-box; }
+        body {
+            margin:0;
+            min-height:100vh;
+            font-family: Inter, system-ui, sans-serif;
+            background: radial-gradient(circle at top left, rgba(124,58,237,0.25), transparent 28%),
+                        radial-gradient(circle at bottom right, rgba(236,72,153,0.18), transparent 30%),
+                        linear-gradient(180deg, #050816 0%, #0b1222 100%);
+            color: var(--text);
+        }
+        .page-shell { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+        header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding: 1rem 0; }
+        .brand { display:flex; align-items:center; gap:0.85rem; font-size:1.1rem; font-weight:700;}
+        .brand span { color: var(--secondary); }
+        .nav-links { display:flex; gap:1.6rem; align-items:center; flex-wrap:wrap; }
+        .nav-links a { color: var(--muted); text-decoration:none; transition: color 0.2s ease; }
+        .nav-links a:hover { color: white; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 1.8rem; }
+        .card-header { display:flex; align-items:center; gap:1rem; margin-bottom:1.35rem; }
+        .section-title { font-size: 1.5rem; margin:0; }
+        .status-banner { padding: 1rem 1.2rem; border-radius: 1rem; margin-bottom: 1.5rem; display:none; align-items:center; gap:0.8rem; font-weight:600; }
+        .status-banner.show { display:flex; }
+        .status-banner.info { background: rgba(99,102,241,0.12); color: #eef2ff; }
+        .status-banner.error { background: rgba(244,63,94,0.14); color:#fee2e2; }
+        .status-banner.success { background: rgba(34,197,94,0.14); color:#dcfce7; }
+        .input-group { margin-top:1rem; }
+        label { display:block; margin-bottom:0.6rem; color: var(--text); font-size:0.95rem; }
+        input, select, textarea { width:100%; border-radius: 18px; border:1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.06); color: var(--text); padding:1rem 1.1rem; font-size:1rem; outline:none; }
+        input::placeholder, textarea::placeholder { color: var(--muted); }
+        select { appearance:none; background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23fff" viewBox="0 0 16 16"%3E%3Cpath d="M4.646 7.646a.5.5 0 0 1 .708 0L8 10.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z"/%3E%3C/svg%3E'); background-repeat:no-repeat; background-position:right 1rem center; background-size:0.9rem; padding-right:2.5rem; }
+        select option { background: var(--bg); color: var(--text); }
+        textarea { min-height:180px; resize:vertical; }
+        .upload-zone { border: 2px dashed rgba(255,255,255,0.18); border-radius: 24px; min-height: 220px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:2rem; cursor:pointer; transition: background 0.25s ease, border-color 0.25s ease; }
+        .upload-zone:hover { background: rgba(255,255,255,0.05); border-color: rgba(124,58,237,0.8); }
+        .upload-zone.drag-over { background: rgba(124,58,237,0.14); border-color: rgba(124,58,237,0.95); }
+        .btn { border:none; border-radius: 999px; font-weight:700; cursor:pointer; padding:1rem 1.8rem; display:inline-flex; align-items:center; gap:0.65rem; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color:#fff; }
+        .btn:hover { transform: translateY(-2px); }
+        .grid-2 { display:grid; gap:1.5rem; grid-template-columns: 1fr 1fr; }
+        @media(max-width: 860px) { .grid-2 { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header>
+            <div class="brand"><span>AI</span>Interview Pro</div>
+            <nav class="nav-links">
+                <a href="#interview">Interview</a>
+                <a href="#resume">Resume</a>
+            </nav>
+        </header>
+
+        <section id="interview" style="margin-top:3rem;">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="section-title">Interview Practice</div>
+                        <p style="color:var(--muted); margin:0.5rem 0 0;">Select job role, language and difficulty level.</p>
+                    </div>
+                </div>
+                <div id="interviewBanner" class="status-banner info show"><i class="fas fa-info-circle"></i><span>Select all fields then click Start Interview.</span></div>
+                <div class="grid-2" style="margin-top:1.5rem; gap:2rem;">
+                    <div>
+                        <div class="input-group">
+                            <label>Job Role</label>
+                            <select id="jobRole" onchange="loadLanguages()">
+                                <option value="">Loading roles...</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Programming Language</label>
+                            <select id="language"><option value="">Select language</option></select>
+                        </div>
+                        <div class="input-group">
+                            <label>Difficulty Level</label>
+                            <select id="level">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="startInterview()" style="margin-top:1.5rem; width:100%;"><i class="fas fa-play"></i> Start Interview</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="questionSection" style="display:none; margin-top:2rem;">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="section-title">Current Question</div>
+                        <p style="color:var(--muted); margin:0.5rem 0 0;" id="progressText">Q 1/1</p>
+                    </div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); border-radius: 22px; padding: 1.75rem; border:1px solid rgba(255,255,255,0.08); margin:1rem 0;">
+                    <p id="questionText" style="font-size:1.1rem; line-height:1.8; margin:0;"></p>
+                    <div id="hintList" style="margin-top:1rem; display:flex; flex-wrap:wrap;"></div>
+                </div>
+                <div class="input-group">
+                    <label>Your Answer</label>
+                    <textarea id="answerText" placeholder="Write your answer..."></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="submitAnswer()" style="width:100%; margin-top:1rem;" id="submitAnswerBtn"><i class="fas fa-paper-plane"></i> Submit</button>
+            </div>
+            <div id="feedbackPanel" class="card" style="margin-top:1rem; display:none;">
+                <h3>Feedback</h3>
+                <div id="feedbackContent"></div>
+                <button class="btn btn-primary" onclick="nextQuestion()" style="margin-top:1rem;" id="nextBtn">Next Question</button>
+            </div>
+        </section>
+
+        <section id="resume" style="margin-top:3rem;">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="section-title">Resume Analyzer</div>
+                        <p style="color:var(--muted); margin:0.5rem 0 0;">Upload PDF and get instant analysis.</p>
+                    </div>
+                </div>
+                <div id="resumeStatus" class="status-banner info"><i class="fas fa-info-circle"></i><span>Drop a PDF file to start.</span></div>
+                <div class="upload-zone" id="dropZone">
+                    <i class="fas fa-cloud-arrow-up" style="font-size: 2.2rem; color: var(--primary);"></i>
+                    <div style="font-size:1.05rem; color:var(--text); margin-top:0.75rem;">Drag & drop resume here</div>
+                    <input type="file" id="resumeInput" accept=".pdf" style="display:none;" />
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+        let sessionId = null;
+        let currentQuestion = null;
+
+        const resumeStatus = document.getElementById('resumeStatus');
+        const questionSection = document.getElementById('questionSection');
+        const feedbackPanel = document.getElementById('feedbackPanel');
+        const questionText = document.getElementById('questionText');
+        const hintList = document.getElementById('hintList');
+        const progressText = document.getElementById('progressText');
+        const feedbackContent = document.getElementById('feedbackContent');
+        const submitAnswerBtn = document.getElementById('submitAnswerBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const answerText = document.getElementById('answerText');
+
+        const languageLabels = {
+            python: 'Python',
+            javascript: 'JavaScript',
+            java: 'Java',
+            cpp: 'C++',
+            general: 'General'
+        };
+
+        function setStatus(type, message) {
+            resumeStatus.className = `status-banner ${type} show`;
+            resumeStatus.querySelector('span').textContent = message;
+        }
+
+        function showError(message) { setStatus('error', message); }
+        function showInfo(message) { setStatus('info', message); }
+        function showSuccess(message) { setStatus('success', message); }
+
+        // Load roles on page load
+        window.addEventListener('DOMContentLoaded', loadRoles);
+
+        async function loadRoles() {
+            const roleSelect = document.getElementById('jobRole');
+            try {
+                const res = await fetch(`${API_URL}/interview/roles`);
+                const data = await res.json();
+                roleSelect.innerHTML = '<option value="">Select role</option>';
+                if (data.roles && data.roles.length > 0) {
+                    data.roles.forEach(role => {
+                        const opt = document.createElement('option');
+                        opt.value = role;
+                        opt.text = role.replace('_', ' ').toUpperCase();
+                        roleSelect.appendChild(opt);
+                    });
+                    roleSelect.selectedIndex = 1;
+                    loadLanguages();
+                }
+            } catch (e) {
+                roleSelect.innerHTML = '<option value="software_engineer">Software Engineer</option>';
+                roleSelect.selectedIndex = 1;
+                loadLanguages();
+            }
+        }
+
+        function loadLanguages() {
+            const role = document.getElementById('jobRole').value;
+            const langSelect = document.getElementById('language');
+            langSelect.innerHTML = '<option value="">Loading...</option>';
+            
+            if (!role) return;
+            
+            fetch(`${API_URL}/interview/languages/${role}`)
+                .then(r => r.json())
+                .then(data => {
+                    langSelect.innerHTML = '<option value="">Select language</option>';
+                    if (data.languages) {
+                        data.languages.forEach(lang => {
+                            const opt = document.createElement('option');
+                            opt.value = lang;
+                            opt.text = languageLabels[lang] || lang.toUpperCase();
+                            langSelect.appendChild(opt);
+                        });
+                        if (langSelect.options.length > 1) langSelect.selectedIndex = 1;
+                    }
+                })
+                .catch(() => {
+                    langSelect.innerHTML = '<option value="python">Python</option><option value="javascript">JavaScript</option>';
+                    langSelect.selectedIndex = 1;
+                });
+        }
+
+        const dropZone = document.getElementById('dropZone');
+        const resumeInput = document.getElementById('resumeInput');
+        
+        dropZone.onclick = () => resumeInput.click();
+        dropZone.ondragover = e => { e.preventDefault(); dropZone.classList.add('drag-over'); };
+        dropZone.ondragleave = () => dropZone.classList.remove('drag-over');
+        dropZone.ondrop = e => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            if (e.dataTransfer.files.length) {
+                resumeInput.files = e.dataTransfer.files;
+                analyzeResume();
+            }
+        };
+        resumeInput.onchange = analyzeResume;
+
+        async function analyzeResume() {
+            const file = resumeInput.files[0];
+            if (!file) return;
+            showInfo('Analyzing...');
+            const fd = new FormData();
+            fd.append('file', file);
+            try {
+                const res = await fetch(`${API_URL}/resume/analyze`, {method: 'POST', body: fd});
+                const data = await res.json();
+                if (data.error) showError(data.error);
+                else showSuccess('Done!');
+            } catch (e) {
+                showError('Failed. Check backend.');
+            }
+        }
+
+        async function startInterview() {
+            const role = document.getElementById('jobRole').value;
+            const lang = document.getElementById('language').value;
+            const level = document.getElementById('level').value;
+            
+            if (!role || !lang || !level) {
+                showError('Select all fields first.');
+                return;
+            }
+            
+            showInfo('Starting...');
+            try {
+                const res = await fetch(`${API_URL}/interview/start`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({role, languages: [lang], level})
+                });
+                const data = await res.json();
+                
+                if (data.error) {
+                    showError(data.error);
+                    return;
+                }
+                
+                sessionId = data.session_id;
+                currentQuestion = data;
+                showSuccess('Interview started!');
+                questionSection.style.display = 'block';
+                feedbackPanel.style.display = 'none';
+                displayQuestion(data);
+            } catch (e) {
+                showError('Failed to start interview.');
+            }
+        }
+
+        function displayQuestion(q) {
+            questionText.textContent = q.question || 'No question';
+            progressText.textContent = `Q ${q.question_number || 1}/${q.total_questions || 1}`;
+            hintList.innerHTML = '';
+            if (q.hints) q.hints.forEach(h => hintList.innerHTML += `<span style="display:inline-block; padding:0.35rem 0.75rem; border-radius:999px; background: rgba(255,255,255,0.06); color: #94a3b8; margin:0.25rem 0.25rem 0 0; font-size:0.9rem;">${h}</span>`);
+            answerText.value = '';
+            submitAnswerBtn.disabled = false;
+        }
+
+        async function submitAnswer() {
+            const answer = answerText.value.trim();
+            if (!answer) { showError('Write an answer first.'); return; }
+            
+            submitAnswerBtn.disabled = true;
+            showInfo('Evaluating...');
+            
+            try {
+                const res = await fetch(`${API_URL}/interview/submit-answer`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({session_id: sessionId, answer})
+                });
+                const data = await res.json();
+                
+                if (data.error) {
+                    showError(data.error);
+                    submitAnswerBtn.disabled = false;
+                    return;
+                }
+                
+                showSuccess('Evaluated!');
+                feedbackPanel.style.display = 'block';
+                const feedback = data.answer_evaluation || {};
+                feedbackContent.innerHTML = `<p><strong>Score: ${feedback.score || 0}/10</strong></p><p>${feedback.feedback || 'No feedback'}</p>`;
+                
+                if (data.next_question) {
+                    submitAnswerBtn.disabled = false;
+                } else {
+                    nextBtn.textContent = 'End Interview';
+                }
+            } catch (e) {
+                showError('Submit failed.');
+                submitAnswerBtn.disabled = false;
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion && currentQuestion.question_number < currentQuestion.total_questions) {
+                feedbackPanel.style.display = 'none';
+                displayQuestion(currentQuestion.next_question || {});
+            } else {
+                questionSection.style.display = 'none';
+                showSuccess('Interview complete!');
+            }
+        }
+    </script>
+</body>
+</html>

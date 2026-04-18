@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Analyzer • AI Interviewer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">🤖</span>
+        <span>Resume AI Pro</span>
+      </a>
+      <nav class="topnav">
+        <a href="index.html" class="active">Dashboard</a>
+        <a href="interview.html">AI Interview</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <button class="btn ghost" id="authToggleBtn">Sign In</button>
+      <button class="theme-toggle btn ghost" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-card glass-card fade-in">
+      <div>
+        <h1>Smart Resume Analysis & AI Interview Practice</h1>
+        <p>Upload your CV, extract skills, education, and experience instantly. Then practice real interview questions tailored to your chosen language.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary" id="startUploadBtn">Upload Resume</button>
+        <button class="btn secondary" onclick="window.location.href='interview.html'">Go to Interview</button>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="card upload-card glass-card">
+        <div class="card-header">
+          <h2>Upload Resume</h2>
+          <span class="subtle">PDF or DOCX</span>
+        </div>
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-inner">
+            <div class="upload-icon">📄</div>
+            <strong>Drag & drop your resume here</strong>
+            <p>or browse files to analyze content, skills, experience, and education.</p>
+            <input type="file" id="resumeInput" accept=".pdf,.docx" hidden>
+            <button class="btn primary" id="browseButton">Browse Files</button>
+          </div>
+        </div>
+        <div class="hint-bar">Max 10MB. The app extracts skills, education and experience.</div>
+      </div>
+
+      <div class="card stats-card glass-card" id="analysisOverview">
+        <div class="card-header">
+          <h2>Resume Summary</h2>
+          <span class="status-pill" id="analysisStatus">Awaiting upload</span>
+        </div>
+        <div class="dashboard-stats" id="statCards">
+          <div class="stat-cell">
+            <span class="stat-label">Skills</span>
+            <strong id="skillsCount">0</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Experience</span>
+            <strong id="experienceSummary">–</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Education</span>
+            <strong id="educationSummary">–</strong>
+          </div>
+        </div>
+        <div class="action-row">
+          <button class="btn secondary" id="downloadReportBtn">Download Report</button>
+          <button class="btn ghost" id="resetButton">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card glass-card fade-in" id="analysisCards" style="display:none;">
+      <div class="section-title">
+        <h3>Insights & Recommendations</h3>
+      </div>
+      <div class="cards-grid" id="insightsCards"></div>
+    </section>
+
+    <section class="card glass-card fade-in" id="skillsSection" style="display:none;">
+      <div class="section-title">
+        <h3>Skill Frequency Chart</h3>
+      </div>
+      <div class="chart-card">
+        <canvas id="skillChart"></canvas>
+      </div>
+      <div class="skill-tags" id="skillBadges"></div>
+    </section>
+
+    <section class="card glass-card fade-in" id="textSection" style="display:none;">
+      <div class="section-title">
+        <h3>Extracted Resume Text</h3>
+      </div>
+      <div class="text-block" id="resumeText">Your resume text will appear here after upload.</div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Resume Analyzer • AI Interviewer • Node.js + Express + MongoDB</p>
+  </footer>
+
+  <div class="modal-overlay hidden" id="authModal">
+    <div class="modal-panel glass-card">
+      <button class="close-button" id="closeAuthModal">✕</button>
+      <div class="modal-tabs">
+        <button class="tab active" data-mode="login">Sign In</button>
+        <button class="tab" data-mode="signup">Sign Up</button>
+      </div>
+      <form id="authForm">
+        <label>Email</label>
+        <input type="email" id="authEmail" placeholder="you@example.com" required>
+        <label>Password</label>
+        <input type="password" id="authPassword" placeholder="Strong password" required>
+        <button type="submit" class="btn primary" id="authSubmit">Continue</button>
+        <p class="modal-note" id="authHelper">Need an account? Sign up now.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-toast hidden" id="toastMessage"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

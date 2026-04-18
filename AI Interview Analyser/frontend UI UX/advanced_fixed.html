@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Pro - Resume & Interview Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-p1h8eCGXNqNlfUEk84+3w3r7hQf5Vs6bdSmv3B8b5oYQ2etMZp+T4o6dfUNq7on1rEj1y7WKGjL0p7x0Q4Rj/Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header>
+            <div class="brand"><span>AI</span>Interview Pro</div>
+            <nav class="nav-links">
+                <a href="#resume">Resume</a>
+                <a href="#interview">Interview</a>
+                <a href="#report">Report</a>
+                <a href="#features">Features</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="badge">Professional Interview Prep</div>
+                <h1>Practice, score and improve with an intelligent AI interview coach.</h1>
+                <p>Get personalized resume insights, interview questions by role, and instant NLP-based scoring with detailed feedback right inside the UI.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="scrollToSection('resume')"><i class="fas fa-file-lines"></i> Analyze Resume</button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('interview')"><i class="fas fa-comments"></i> Start Interview</button>
+                </div>
+            </div>
+            <div class="card" style="padding:2rem; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.12);">
+                <div class="card-header">
+                    <div class="icon-shell"><i class="fas fa-chart-pie"></i></div>
+                    <div>
+                        <div class="section-title" style="margin:0;">Live Interview Dashboard</div>
+                        <p style="color:var(--muted); margin:0;">Track round performance and feedback as you answer.</p>
+                    </div>
+                </div>
+                <div class="metric-grid" style="margin-top:1rem;">
+                    <div class="metric-card"><div class="value">95%</div><div class="label">NLP Accuracy</div></div>
+                    <div class="metric-card"><div class="value">4.8/5</div><div class="label">User Satisfaction</div></div>
+                    <div class="metric-card"><div class="value">100+</div><div class="label">Question Bank</div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="resume" style="margin-top:3rem;">
+            <div class="panel-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-shell"><i class="fas fa-file-upload"></i></div>
+                        <div>
+                            <div class="section-title" style="margin:0;">Resume Analyzer</div>
+                            <p style="color:var(--muted); margin:0;">Upload your resume and get instant skill and gap analysis.</p>
+                        </div>
+                    </div>
+                    <div id="resumeStatus" class="status-banner info"><i class="fas fa-info-circle"></i><span>Drop a PDF file to start analysis.</span></div>
+                    <div class="upload-zone" id="dropZone">
+                        <i class="fas fa-cloud-arrow-up" style="font-size: 2.2rem; color: var(--primary);"></i>
+                        <div class="upload-title">Drag & drop your resume here</div>
+                        <div class="upload-subtext">or click to browse a PDF file</div>
+                        <input type="file" id="resumeInput" accept=".pdf" style="display:none;" />
+                    </div>
+                    <div id="resumeResults" style="display:none; margin-top:1.5rem;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="interview" style="margin-top:3rem;">
+            <div class="card" style="padding:2rem;">
+                <div class="card-header">
+                    <div class="icon-shell"><i class="fas fa-robot"></i></div>
+                    <div>
+                        <div class="section-title" style="margin:0;">Interview Practice</div>
+                        <p style="color:var(--muted); margin:0;">Select your job role, language and difficulty to begin.</p>
+                    </div>
+                </div>
+                <div id="interviewBanner" class="status-banner info show"><i class="fas fa-info-circle"></i><span>Select all fields then click Start Interview.</span></div>
+                <div class="grid-2" style="margin-top:1.5rem; gap:2rem;">
+                    <div>
+                        <div class="input-group">
+                            <label>Job Role</label>
+                            <select id="jobRole" onchange="loadLanguages()">
+                                <option value="">Select role</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Programming Language</label>
+                            <select id="language"><option value="">Select language</option></select>
+                        </div>
+                        <div class="input-group">
+                            <label>Difficulty Level</label>
+                            <select id="level">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="startInterview()" style="margin-top:1.5rem; width:100%;"><i class="fas fa-play"></i> Start Interview</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="questionSection" style="display:none; margin-top:2rem;">
+            <div class="grid-2" style="gap:1.5rem;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-shell"><i class="fas fa-question-circle"></i></div>
+                        <div>
+                            <div class="section-title" style="margin:0;">Current Question</div>
+                            <p style="color:var(--muted); margin:0;" id="progressText">Question 1 of 1</p>
+                        </div>
+                    </div>
+                    <div style="margin-top:1rem;">
+                        <div style="background: rgba(255,255,255,0.05); border-radius: 22px; padding: 1.75rem; border:1px solid rgba(255,255,255,0.08);">
+                            <p id="questionText" style="font-size:1.1rem; line-height:1.8; margin:0;"></p>
+                            <div id="hintList" style="margin-top:1rem; display:flex; flex-wrap:wrap;"></div>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progressBar"></div>
+                        </div>
+                    </div>
+                    <div class="input-group" style="margin-top:1.5rem;">
+                        <label>Your Answer</label>
+                        <textarea id="answerText" placeholder="Write a strong answer in your own words..."></textarea>
+                    </div>
+                    <button class="btn btn-primary" onclick="submitAnswer()" style="width:100%; margin-top:1rem;" id="submitAnswerBtn"><i class="fas fa-paper-plane"></i> Submit Answer</button>
+                </div>
+                <div>
+                    <div id="answerFeedbackPanel" class="feedback-card" style="display:none;">
+                        <h3 style="margin-bottom:1rem;">Answer Feedback</h3>
+                        <div id="feedbackSummary" style="font-size:1rem; font-weight:700; margin-bottom:1rem;"></div>
+                        <div id="feedbackText" style="margin-top:1.2rem; color:var(--muted);"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+        let sessionId = null;
+        let currentQuestion = null;
+
+        const resumeStatus = document.getElementById('resumeStatus');
+        const resumeResults = document.getElementById('resumeResults');
+        const questionSection = document.getElementById('questionSection');
+        const answerFeedbackPanel = document.getElementById('answerFeedbackPanel');
+        const progressBar = document.getElementById('progressBar');
+        const questionText = document.getElementById('questionText');
+        const hintList = document.getElementById('hintList');
+        const progressText = document.getElementById('progressText');
+        const feedbackSummary = document.getElementById('feedbackSummary');
+        const feedbackText = document.getElementById('feedbackText');
+        const submitAnswerBtn = document.getElementById('submitAnswerBtn');
+        const answerText = document.getElementById('answerText');
+
+        const languageLabels = {
+            python: 'Python',
+            javascript: 'JavaScript',
+            java: 'Java',
+            cpp: 'C++',
+            csharp: 'C#',
+            go: 'Go',
+            rust: 'Rust',
+            general: 'General'
+        };
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior:'smooth', block:'start' });
+        }
+
+        function setStatus(type, message) {
+            resumeStatus.className = `status-banner ${type} show`;
+            resumeStatus.querySelector('span').textContent = message;
+        }
+
+        function showError(message) {
+            setStatus('error', message);
+        }
+
+        function showInfo(message) {
+            setStatus('info', message);
+        }
+
+        function showSuccess(message) {
+            setStatus('success', message);
+        }
+
+        // Load available roles on page load
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch(`${API_URL}/interview/roles`);
+                const data = await response.json();
+                const roleSelect = document.getElementById('jobRole');
+                
+                if (data.roles && data.roles.length > 0) {
+                    data.roles.forEach(role => {
+                        const option = document.createElement('option');
+                        option.value = role;
+                        option.textContent = role.replace('_', ' ').replace(/\b\w/g, char => char.toUpperCase());
+                        roleSelect.appendChild(option);
+                    });
+                    if (roleSelect.options.length > 1) {
+                        roleSelect.selectedIndex = 1;
+                        loadLanguages();
+                    }
+                }
+            } catch (err) {
+                console.error('Failed to load roles:', err);
+            }
+        });
+
+        function loadLanguages() {
+            const role = document.getElementById('jobRole').value;
+            const languageSelect = document.getElementById('language');
+            languageSelect.innerHTML = '<option value="">Select language</option>';
+            
+            if (!role) return;
+            
+            fetch(`${API_URL}/interview/languages/${role}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.languages && data.languages.length > 0) {
+                        data.languages.forEach(lang => {
+                            const option = document.createElement('option');
+                            option.value = lang;
+                            option.textContent = languageLabels[lang] || lang.toUpperCase();
+                            languageSelect.appendChild(option);
+                        });
+                        if (languageSelect.options.length > 1) {
+                            languageSelect.selectedIndex = 1;
+                        }
+                    }
+                })
+                .catch(err => console.error('Error loading languages:', err));
+        }
+
+        const dropZone = document.getElementById('dropZone');
+        const resumeInput = document.getElementById('resumeInput');
+        
+        dropZone.addEventListener('click', () => resumeInput.click());
+        dropZone.addEventListener('dragover', e => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+        dropZone.addEventListener('drop', e => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            if (e.dataTransfer.files.length) {
+                resumeInput.files = e.dataTransfer.files;
+                analyzeResume();
+            }
+        });
+        resumeInput.addEventListener('change', analyzeResume);
+
+        async function analyzeResume() {
+            const file = resumeInput.files[0];
+            if (!file) { showError('Select a resume PDF before uploading.'); return; }
+            showInfo('Analyzing resume...');
+            const formData = new FormData();
+            formData.append('file', file);
+            try {
+                const response = await fetch(`${API_URL}/resume/analyze`, { method:'POST', body: formData });
+                if (!response.ok) {
+                    showError(`Resume analysis failed: ${response.status}`);
+                    return;
+                }
+                const data = await response.json();
+                if (data.error) {
+                    showError(data.error);
+                } else {
+                    showSuccess('Resume analysis complete.');
+                }
+            } catch (err) {
+                showError('Unable to analyze resume. Check backend connection.');
+            }
+        }
+
+        async function startInterview() {
+            const role = document.getElementById('jobRole').value;
+            const language = document.getElementById('language').value;
+            const level = document.getElementById('level').value;
+            
+            if (!role || !language || !level) { 
+                showError('Choose role, language and level to continue.'); 
+                return; 
+            }
+            
+            showInfo('Starting interview session...');
+            try {
+                const response = await fetch(`${API_URL}/interview/start`, {
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body: JSON.stringify({ role, languages:[language], level })
+                });
+                const data = await response.json();
+                
+                if (data.error) { 
+                    showError(data.error); 
+                    return; 
+                }
+                
+                sessionId = data.session_id;
+                currentQuestion = data;
+                showSuccess('Interview started. Answer the first question below.');
+                openQuestionPanel(data);
+            } catch (err) {
+                showError('Unable to start interview. Check backend connection.');
+            }
+        }
+
+        function openQuestionPanel(data) {
+            questionSection.style.display = 'block';
+            answerFeedbackPanel.style.display = 'none';
+            answerText.disabled = false;
+            submitAnswerBtn.disabled = false;
+            answerText.value = '';
+            displayQuestion(data);
+        }
+
+        function displayQuestion(data) {
+            if (!data) return;
+            currentQuestion = data;
+            questionText.textContent = data.question || 'No question available.';
+            progressText.textContent = `Question ${data.question_number || 1} of ${data.total_questions || 1}`;
+            progressBar.style.width = `${((data.question_number || 1) / (data.total_questions || 1)) * 100}%`;
+            hintList.innerHTML = '';
+            if (data.hints && data.hints.length) {
+                data.hints.forEach(hint => {
+                    hintList.insertAdjacentHTML('beforeend', `<span style="display:inline-flex; padding:0.35rem 0.75rem; border-radius:999px; background: rgba(255,255,255,0.06); color: #94a3b8; margin:0.25rem 0.25rem 0 0; font-size:0.9rem;">${hint}</span>`);
+                });
+            }
+            answerText.value = '';
+        }
+
+        async function submitAnswer() {
+            const answer = answerText.value.trim();
+            if (!answer) { 
+                showError('Write your answer before submitting.'); 
+                return; 
+            }
+            if (!sessionId) { 
+                showError('No active interview session. Start again.'); 
+                return; 
+            }
+            
+            submitAnswerBtn.disabled = true;
+            showInfo('Evaluating answer...');
+            try {
+                const response = await fetch(`${API_URL}/interview/submit-answer`, {
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body: JSON.stringify({ session_id: sessionId, answer })
+                });
+                const data = await response.json();
+                
+                if (data.error) { 
+                    showError(data.error); 
+                    submitAnswerBtn.disabled = false; 
+                    return; 
+                }
+                
+                showSuccess('Answer evaluated. View feedback below.');
+                
+                // Show feedback
+                answerFeedbackPanel.style.display = 'block';
+                const feedback = data.answer_evaluation || {};
+                feedbackSummary.innerHTML = `Score: ${feedback.score || 0}/10`;
+                feedbackText.innerHTML = `<p>${feedback.feedback || 'No feedback available.'}</p>`;
+                
+                // Show next question if interview continues
+                if (data.next_question) {
+                    setTimeout(() => {
+                        displayQuestion(data.next_question);
+                        answerText.disabled = false;
+                        submitAnswerBtn.disabled = false;
+                    }, 2000);
+                }
+            } catch (err) {
+                showError('Unable to submit answer. Try again.');
+                submitAnswerBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

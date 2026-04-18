@@ -1,0 +1,52 @@
+{
+  "resume_tips": [
+    {
+      "question": "How should I format my resume?",
+      "answer": "Use a clean, professional layout. Include sections like Summary, Skills, Experience, Education, and Projects. Keep it concise—ideally 1-2 pages."
+    },
+    {
+      "question": "What are some common resume mistakes?",
+      "answer": "Spelling errors, inconsistent formatting, listing irrelevant experience, and long paragraphs. Always tailor your resume for each job."
+    }
+  ],
+  "interview_tips": [
+    {
+      "question": "How should I prepare for a technical interview?",
+      "answer": "Practice coding problems, review data structures & algorithms, revise core concepts, and mock interviews help a lot."
+    },
+    {
+      "question": "How can I handle tricky interview questions?",
+      "answer": "Stay calm, clarify the problem, think aloud, and break the solution into steps. It's okay to ask questions or discuss your thought process."
+    }
+  ],
+  "career_advice": [
+    {
+      "question": "Which skills are most important for a software engineer?",
+      "answer": "Strong programming skills, problem-solving, data structures & algorithms, knowledge of frameworks, databases, and soft skills like communication."
+    },
+    {
+      "question": "Should I learn backend, frontend, or full-stack development?",
+      "answer": "It depends on your interest. Full-stack gives versatility, backend focuses on logic and databases, frontend is more about UI/UX and interactivity."
+    }
+  ],
+  "ml_knowledge": [
+    {
+      "question": "What is machine learning?",
+      "answer": "Machine learning is a branch of AI where algorithms learn patterns from data to make predictions or decisions without being explicitly programmed."
+    },
+    {
+      "question": "Difference between supervised and unsupervised learning?",
+      "answer": "Supervised learning uses labeled data to train models, while unsupervised learning finds patterns in unlabeled data."
+    }
+  ],
+  "general_knowledge": [
+    {
+      "question": "What is the difference between a database and a data warehouse?",
+      "answer": "A database stores structured data for day-to-day operations. A data warehouse integrates data from multiple sources for analysis and reporting."
+    },
+    {
+      "question": "What are soft skills?",
+      "answer": "Soft skills are personal attributes that help in teamwork, communication, and problem-solving, like leadership, adaptability, and creativity."
+    }
+  ]
+}

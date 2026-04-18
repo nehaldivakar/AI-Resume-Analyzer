@@ -1,0 +1,357 @@
+{
+  "job_roles": {
+    "software_engineer": {
+      "title": "Software Engineer",
+      "required_skills": {
+        "core": ["Python", "Java", "JavaScript", "C++", "Data Structures", "Algorithms", "System Design"],
+        "languages": ["Python", "Java", "JavaScript", "TypeScript", "Go"],
+        "frameworks": ["Django", "Flask", "Node.js", "Express", "Spring Boot"],
+        "databases": ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
+        "tools": ["Git", "Docker", "Linux", "CI/CD", "REST APIs"],
+        "soft_skills": ["Problem Solving", "Communication", "Teamwork", "Time Management"]
+      },
+      "beginner_skills": ["Python", "HTML/CSS", "JavaScript", "Git", "Basic Databases"],
+      "intermediate_skills": ["Django/Flask", "Node.js", "Docker", "APIs", "SQL Optimization"],
+      "advanced_skills": ["System Design", "Kubernetes", "Microservices", "AWS", "Cloud Architecture"]
+    },
+    "data_scientist": {
+      "title": "Data Scientist",
+      "required_skills": {
+        "core": ["Python", "Statistics", "Machine Learning", "Data Analysis", "SQL", "Visualization"],
+        "languages": ["Python", "R", "SQL"],
+        "frameworks": ["TensorFlow", "PyTorch", "Scikit-learn", "Pandas", "NumPy"],
+        "databases": ["PostgreSQL", "MySQL", "MongoDB", "Spark"],
+        "tools": ["Jupyter Notebook", "Git", "AWS SageMaker", "Tableau", "Power BI"],
+        "soft_skills": ["Data Interpretation", "Communication", "Problem Solving", "Business Acumen"]
+      },
+      "beginner_skills": ["Python", "Statistics", "Pandas", "Numpy", "Basic ML"],
+      "intermediate_skills": ["Advanced ML", "Deep Learning", "Feature Engineering", "Data Visualization"],
+      "advanced_skills": ["NLP", "Computer Vision", "MLOps", "Big Data", "A/B Testing"]
+    },
+    "frontend_developer": {
+      "title": "Frontend Developer",
+      "required_skills": {
+        "core": ["HTML", "CSS", "JavaScript", "React/Vue", "Responsive Design", "Web Performance"],
+        "languages": ["JavaScript", "TypeScript", "HTML", "CSS"],
+        "frameworks": ["React", "Vue", "Angular", "Next.js", "Tailwind CSS"],
+        "tools": ["Git", "Webpack", "Chrome DevTools", "VS Code", "Figma"],
+        "concepts": ["DOM", "Async Programming", "Closures", "Components", "State Management"],
+        "soft_skills": ["UI/UX Understanding", "Communication", "Attention to Detail"]
+      },
+      "beginner_skills": ["HTML", "CSS", "JavaScript", "Responsive Design"],
+      "intermediate_skills": ["React/Vue", "API Integration", "State Management"],
+      "advanced_skills": ["Next.js", "Performance Optimization", "Jamstack", "Web Components"]
+    },
+    "backend_developer": {
+      "title": "Backend Developer",
+      "required_skills": {
+        "core": ["Python/Java/Node.js", "Databases", "APIs", "System Design", "Scalability"],
+        "languages": ["Python", "Java", "Node.js", "Go"],
+        "frameworks": ["Django", "Flask", "Spring Boot", "Express", "FastAPI"],
+        "databases": ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch"],
+        "tools": ["Docker", "Kubernetes", "CI/CD", "Git", "Message Queues"],
+        "soft_skills": ["System Design", "Problem Solving", "Scalability Thinking"]
+      },
+      "beginner_skills": ["Python", "Flask/Django", "SQL", "REST APIs"],
+      "intermediate_skills": ["Database Optimization", "Caching", "Authentication"],
+      "advanced_skills": ["Microservices", "Distributed Systems", "Event-Driven", "Load Balancing"]
+    },
+    "devops_engineer": {
+      "title": "DevOps Engineer",
+      "required_skills": {
+        "core": ["Docker", "Kubernetes", "Linux", "CI/CD", "Cloud Platforms", "IaC"],
+        "containerization": ["Docker", "Container Orchestration"],
+        "cloud_platforms": ["AWS", "GCP", "Azure"],
+        "iac": ["Terraform", "Ansible", "CloudFormation"],
+        "monitoring": ["Prometheus", "Grafana", "ELK Stack"],
+        "tools": ["Git", "Jenkins", "GitLab CI", "Python/Bash Scripting"],
+        "soft_skills": ["Automation Thinking", "Problem Solving", "Documentation"]
+      },
+      "beginner_skills": ["Linux", "Bash", "Git", "Docker Basics"],
+      "intermediate_skills": ["Kubernetes", "CI/CD Pipelines", "Cloud Basics"],
+      "advanced_skills": ["Infrastructure Automation", "Multi-cloud", "Cost Optimization"]
+    },
+    "full_stack_developer": {
+      "title": "Full Stack Developer",
+      "required_skills": {
+        "frontend": ["HTML", "CSS", "JavaScript", "React", "Responsive Design"],
+        "backend": ["Python", "Node.js", "Databases", "APIs"],
+        "devops": ["Docker", "Git", "CI/CD Basics"],
+        "tools": ["Git", "VS Code", "Postman"],
+        "soft_skills": ["Full System Thinking", "Communication", "Problem Solving"]
+      },
+      "beginner_skills": ["HTML/CSS", "JavaScript", "Flask/Express", "Basic Databases"],
+      "intermediate_skills": ["React/Vue", "Advanced Backend", "Deployment Basics"],
+      "advanced_skills": ["System Design", "Authentication", "Payment Integration"]
+    }
+  },
+  "programming_languages": {
+    "python": {
+      "category": "programming_language",
+      "difficulty": "beginner",
+      "jobs": ["software_engineer", "data_scientist", "full_stack_developer", "backend_developer"],
+      "importance": "critical"
+    },
+    "javascript": {
+      "category": "programming_language",
+      "difficulty": "beginner",
+      "jobs": ["frontend_developer", "full_stack_developer", "software_engineer"],
+      "importance": "critical"
+    },
+    "java": {
+      "category": "programming_language",
+      "difficulty": "intermediate",
+      "jobs": ["software_engineer", "backend_developer"],
+      "importance": "high"
+    },
+    "typescript": {
+      "category": "programming_language",
+      "difficulty": "intermediate",
+      "jobs": ["frontend_developer", "full_stack_developer"],
+      "importance": "high"
+    },
+    "go": {
+      "category": "programming_language",
+      "difficulty": "intermediate",
+      "jobs": ["backend_developer", "devops_engineer"],
+      "importance": "medium"
+    },
+    "sql": {
+      "category": "programming_language",
+      "difficulty": "beginner",
+      "jobs": ["software_engineer", "data_scientist", "backend_developer"],
+      "importance": "critical"
+    },
+    "r": {
+      "category": "programming_language",
+      "difficulty": "intermediate",
+      "jobs": ["data_scientist"],
+      "importance": "high"
+    }
+  },
+  "frameworks_libraries": {
+    "react": {
+      "category": "frontend_framework",
+      "related_languages": ["javascript", "typescript"],
+      "jobs": ["frontend_developer", "full_stack_developer"],
+      "importance": "critical"
+    },
+    "vue": {
+      "category": "frontend_framework",
+      "related_languages": ["javascript", "typescript"],
+      "jobs": ["frontend_developer"],
+      "importance": "high"
+    },
+    "angular": {
+      "category": "frontend_framework",
+      "related_languages": ["typescript"],
+      "jobs": ["frontend_developer"],
+      "importance": "high"
+    },
+    "django": {
+      "category": "backend_framework",
+      "related_languages": ["python"],
+      "jobs": ["software_engineer", "backend_developer", "full_stack_developer"],
+      "importance": "critical"
+    },
+    "flask": {
+      "category": "backend_framework",
+      "related_languages": ["python"],
+      "jobs": ["software_engineer", "backend_developer", "full_stack_developer"],
+      "importance": "high"
+    },
+    "fastapi": {
+      "category": "backend_framework",
+      "related_languages": ["python"],
+      "jobs": ["backend_developer"],
+      "importance": "high"
+    },
+    "node.js": {
+      "category": "backend_framework",
+      "related_languages": ["javascript"],
+      "jobs": ["backend_developer", "full_stack_developer"],
+      "importance": "critical"
+    },
+    "express": {
+      "category": "backend_framework",
+      "related_languages": ["javascript"],
+      "jobs": ["backend_developer", "full_stack_developer"],
+      "importance": "high"
+    },
+    "spring_boot": {
+      "category": "backend_framework",
+      "related_languages": ["java"],
+      "jobs": ["backend_developer", "software_engineer"],
+      "importance": "critical"
+    },
+    "tensorflow": {
+      "category": "ml_framework",
+      "related_languages": ["python"],
+      "jobs": ["data_scientist"],
+      "importance": "high"
+    },
+    "pytorch": {
+      "category": "ml_framework",
+      "related_languages": ["python"],
+      "jobs": ["data_scientist"],
+      "importance": "high"
+    },
+    "scikit_learn": {
+      "category": "ml_framework",
+      "related_languages": ["python"],
+      "jobs": ["data_scientist"],
+      "importance": "critical"
+    },
+    "pandas": {
+      "category": "data_library",
+      "related_languages": ["python"],
+      "jobs": ["data_scientist"],
+      "importance": "critical"
+    },
+    "numpy": {
+      "category": "data_library",
+      "related_languages": ["python"],
+      "jobs": ["data_scientist"],
+      "importance": "critical"
+    }
+  },
+  "databases": {
+    "postgresql": {
+      "type": "relational",
+      "jobs": ["backend_developer", "software_engineer", "data_scientist"],
+      "importance": "critical"
+    },
+    "mysql": {
+      "type": "relational",
+      "jobs": ["backend_developer", "software_engineer"],
+      "importance": "critical"
+    },
+    "mongodb": {
+      "type": "nosql",
+      "jobs": ["backend_developer", "software_engineer"],
+      "importance": "high"
+    },
+    "redis": {
+      "type": "cache",
+      "jobs": ["backend_developer", "software_engineer"],
+      "importance": "high"
+    },
+    "elasticsearch": {
+      "type": "search",
+      "jobs": ["backend_developer"],
+      "importance": "medium"
+    },
+    "firebase": {
+      "type": "nosql",
+      "jobs": ["frontend_developer", "full_stack_developer"],
+      "importance": "medium"
+    }
+  },
+  "tools_devops": {
+    "docker": {
+      "category": "containerization",
+      "jobs": ["devops_engineer", "backend_developer", "software_engineer"],
+      "importance": "critical"
+    },
+    "kubernetes": {
+      "category": "orchestration",
+      "jobs": ["devops_engineer", "backend_developer"],
+      "importance": "high"
+    },
+    "git": {
+      "category": "version_control",
+      "jobs": ["software_engineer", "frontend_developer", "backend_developer", "data_scientist", "devops_engineer"],
+      "importance": "critical"
+    },
+    "jenkins": {
+      "category": "cicd",
+      "jobs": ["devops_engineer", "backend_developer"],
+      "importance": "high"
+    },
+    "gitlab_ci": {
+      "category": "cicd",
+      "jobs": ["devops_engineer", "backend_developer"],
+      "importance": "high"
+    },
+    "aws": {
+      "category": "cloud",
+      "jobs": ["devops_engineer", "backend_developer", "frontend_developer"],
+      "importance": "critical"
+    },
+    "gcp": {
+      "category": "cloud",
+      "jobs": ["devops_engineer", "data_scientist"],
+      "importance": "high"
+    },
+    "azure": {
+      "category": "cloud",
+      "jobs": ["devops_engineer"],
+      "importance": "high"
+    },
+    "linux": {
+      "category": "os",
+      "jobs": ["devops_engineer", "backend_developer"],
+      "importance": "critical"
+    },
+    "terraform": {
+      "category": "iac",
+      "jobs": ["devops_engineer"],
+      "importance": "critical"
+    },
+    "ansible": {
+      "category": "iac",
+      "jobs": ["devops_engineer"],
+      "importance": "high"
+    }
+  },
+  "soft_skills": [
+    {
+      "name": "Communication",
+      "description": "Ability to clearly articulate ideas",
+      "importance": "critical"
+    },
+    {
+      "name": "Problem Solving",
+      "description": "Ability to break down and solve complex problems",
+      "importance": "critical"
+    },
+    {
+      "name": "Teamwork",
+      "description": "Ability to collaborate effectively",
+      "importance": "high"
+    },
+    {
+      "name": "Time Management",
+      "description": "Ability to manage tasks and deadlines",
+      "importance": "high"
+    },
+    {
+      "name": "Leadership",
+      "description": "Ability to guide and inspire others",
+      "importance": "medium"
+    },
+    {
+      "name": "Adaptability",
+      "description": "Ability to learn and adapt to new technologies",
+      "importance": "critical"
+    },
+    {
+      "name": "Critical Thinking",
+      "description": "Ability to think analytically",
+      "importance": "high"
+    },
+    {
+      "name": "Creativity",
+      "description": "Ability to think innovatively",
+      "importance": "medium"
+    }
+  ],
+  "skill_recommendations": {
+    "software_engineer_to_backend": ["Kubernetes", "Microservices Architecture", "Message Queues"],
+    "software_engineer_to_devops": ["Docker", "Terraform", "CI/CD deeper knowledge"],
+    "frontend_to_fullstack": ["Node.js", "Express", "Databases"],
+    "data_scientist_to_ml_engineer": ["Production ML", "Kubernetes", "Cloud Deployment"],
+    "beginner_to_intermediate": ["Advanced OOP", "Design Patterns", "Testing"],
+    "intermediate_to_advanced": ["System Design", "Distributed Systems", "Performance Optimization"]
+  }
+}

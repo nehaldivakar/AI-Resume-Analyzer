@@ -1,0 +1,337 @@
+{
+  "software_engineer": {
+    "python": {
+      "beginner": {
+        "topics": ["basics", "functions", "data_structures", "loops", "conditionals"],
+        "keywords": ["variable", "function", "list", "dictionary", "tuple", "string", "loop", "if/else", "return"],
+        "concepts": ["data types", "indentation", "scope", "parameters", "return values"]
+      },
+      "intermediate": {
+        "topics": ["oop", "decorators", "generators", "context_managers", "functional_programming"],
+        "keywords": ["class", "inheritance", "decorator", "generator", "yield", "lambda", "map", "filter", "reduce", "with statement"],
+        "concepts": ["encapsulation", "polymorphism", "higher-order functions", "lazy evaluation", "resource management"]
+      },
+      "advanced": {
+        "topics": ["metaclasses", "async", "memory_management", "optimization", "testing"],
+        "keywords": ["async/await", "coroutines", "metaclass", "GIL", "profiling", "caching", "unittest", "pytest"],
+        "concepts": ["event loop", "reference counting", "garbage collection", "performance optimization", "test-driven development"]
+      }
+    },
+    "javascript": {
+      "beginner": {
+        "topics": ["basics", "variables", "functions", "dom", "events"],
+        "keywords": ["var", "let", "const", "function", "arrow function", "this", "callback", "event listener", "DOM"],
+        "concepts": ["scope", "hoisting", "closure", "event handling", "DOM manipulation"]
+      },
+      "intermediate": {
+        "topics": ["async", "promises", "prototypes", "modules", "performance"],
+        "keywords": ["promise", "async/await", "prototype chain", "this binding", "call/apply/bind", "module", "import/export"],
+        "concepts": ["asynchronous programming", "prototypal inheritance", "closure patterns", "module pattern", "debouncing/throttling"]
+      },
+      "advanced": {
+        "topics": ["performance", "optimization", "web_workers", "service_workers", "advanced_patterns"],
+        "keywords": ["web worker", "service worker", "IndexedDB", "event loop", "microtask", "macrotask", "memory leak"],
+        "concepts": ["concurrent execution", "offline support", "performance monitoring", "memory optimization", "advanced design patterns"]
+      }
+    },
+    "java": {
+      "beginner": {
+        "topics": ["basics", "oop", "data_structures"],
+        "keywords": ["class", "object", "variable", "method", "constructor", "array", "ArrayList", "String"],
+        "concepts": ["encapsulation", "abstraction", "inheritance", "polymorphism", "object lifecycle"]
+      },
+      "intermediate": {
+        "topics": ["exceptions", "collections", "streams", "multithreading"],
+        "keywords": ["try-catch", "exception handling", "HashMap", "HashSet", "stream", "lambda", "thread", "synchronized"],
+        "concepts": ["exception hierarchy", "collection framework", "functional programming", "concurrency", "synchronization"]
+      },
+      "advanced": {
+        "topics": ["reflection", "annotations", "jvm", "performance", "design_patterns"],
+        "keywords": ["reflection", "annotation", "bytecode", "JVM optimization", "garbage collection", "singleton", "factory pattern"],
+        "concepts": ["runtime type information", "metadata", "JVM internals", "memory management", "design patterns"]
+      }
+    },
+    "cpp": {
+      "beginner": {
+        "topics": ["basics", "pointers", "arrays", "functions"],
+        "keywords": ["variable", "pointer", "array", "function", "return", "parameter", "memory address"],
+        "concepts": ["memory management", "pointer dereferencing", "function calls", "stack vs heap"]
+      },
+      "intermediate": {
+        "topics": ["oop", "templates", "stl", "memory_management"],
+        "keywords": ["class", "inheritance", "template", "STL", "vector", "map", "new/delete", "smart pointers"],
+        "concepts": ["object-oriented design", "generic programming", "dynamic memory", "resource management"]
+      },
+      "advanced": {
+        "topics": ["performance", "metaprogramming", "optimization", "concurrency"],
+        "keywords": ["template metaprogramming", "move semantics", "rvalue reference", "thread", "mutex", "optimization flags"],
+        "concepts": ["compile-time computation", "memory efficiency", "thread safety", "concurrent programming", "optimization"]
+      }
+    },
+    "csharp": {
+      "beginner": {
+        "topics": ["basics", "oop", "collections"],
+        "keywords": ["class", "object", "variable", "method", "namespace", "List", "Dictionary", "string"],
+        "concepts": ["encapsulation", "inheritance", "polymorphism", "object lifecycle"]
+      },
+      "intermediate": {
+        "topics": ["delegates", "events", "linq", "async"],
+        "keywords": ["delegate", "event", "LINQ", "async/await", "Task", "lambda", "extension methods"],
+        "concepts": ["functional patterns", "event-driven programming", "query syntax", "asynchronous programming"]
+      },
+      "advanced": {
+        "topics": ["reflection", "attributes", "performance", "design_patterns"],
+        "keywords": ["reflection", "attribute", "performance profiling", "unsafe code", "design patterns", "SOLID principles"],
+        "concepts": ["metadata", "runtime features", "optimization", "advanced design patterns"]
+      }
+    },
+    "go": {
+      "beginner": {
+        "topics": ["basics", "functions", "packages"],
+        "keywords": ["package", "func", "main", "variable", "constant", "slice", "array"],
+        "concepts": ["package management", "function declarations", "built-in functions", "data types"]
+      },
+      "intermediate": {
+        "topics": ["interfaces", "goroutines", "channels", "error_handling"],
+        "keywords": ["interface", "goroutine", "channel", "select", "error", "defer", "panic/recover"],
+        "concepts": ["interface-based design", "concurrent programming", "channel communication", "error handling patterns"]
+      },
+      "advanced": {
+        "topics": ["performance", "reflection", "cgo", "optimization"],
+        "keywords": ["reflect", "cgo", "unsafe pointer", "profiling", "optimization", "testing"],
+        "concepts": ["runtime reflection", "C interoperability", "memory optimization", "advanced concurrency"]
+      }
+    },
+    "rust": {
+      "beginner": {
+        "topics": ["basics", "ownership", "borrowing"],
+        "keywords": ["ownership", "borrow", "mutable", "immutable", "variable", "type", "function"],
+        "concepts": ["memory safety", "ownership rules", "borrowing rules", "lifetime"]
+      },
+      "intermediate": {
+        "topics": ["traits", "error_handling", "iterators", "collections"],
+        "keywords": ["trait", "impl", "Result", "Option", "iterator", "Vec", "HashMap", "pattern matching"],
+        "concepts": ["trait-based design", "error handling patterns", "functional programming", "collection usage"]
+      },
+      "advanced": {
+        "topics": ["macros", "unsafe", "async", "optimization"],
+        "keywords": ["macro", "unsafe", "async/await", "Future", "SIMD", "compiler optimizations"],
+        "concepts": ["metaprogramming", "unsafe code", "asynchronous programming", "performance optimization"]
+      }
+    }
+  },
+  "data_scientist": {
+    "python": {
+      "beginner": {
+        "topics": ["statistics", "data_analysis", "visualization"],
+        "keywords": ["numpy", "pandas", "matplotlib", "mean", "variance", "distribution", "plot"],
+        "concepts": ["data types", "data frames", "statistical measures", "basic plotting"]
+      },
+      "intermediate": {
+        "topics": ["machine_learning", "model_evaluation", "feature_engineering"],
+        "keywords": ["sklearn", "model", "training", "testing", "accuracy", "precision", "recall", "feature scaling"],
+        "concepts": ["supervised learning", "unsupervised learning", "model evaluation", "feature importance"]
+      },
+      "advanced": {
+        "topics": ["deep_learning", "nlp", "optimization"],
+        "keywords": ["tensorflow", "keras", "neural network", "CNN", "RNN", "NLP", "optimization algorithm"],
+        "concepts": ["deep neural networks", "natural language processing", "computer vision", "hyperparameter tuning"]
+      }
+    },
+    "r": {
+      "beginner": {
+        "topics": ["basics", "data_manipulation", "visualization"],
+        "keywords": ["vector", "dataframe", "dplyr", "ggplot2", "subset", "filter"],
+        "concepts": ["vectorization", "data frames", "grammar of graphics"]
+      },
+      "intermediate": {
+        "topics": ["statistical_analysis", "modeling", "packages"],
+        "keywords": ["lm", "glm", "statistical test", "hypothesis test", "package development"],
+        "concepts": ["linear regression", "statistical modeling", "package management"]
+      },
+      "advanced": {
+        "topics": ["machine_learning", "performance", "shiny"],
+        "keywords": ["caret", "mlr", "shiny", "parallel processing", "optimization"],
+        "concepts": ["ML pipelines", "interactive dashboards", "performance optimization"]
+      }
+    },
+    "sql": {
+      "beginner": {
+        "topics": ["queries", "joins", "aggregation"],
+        "keywords": ["SELECT", "FROM", "WHERE", "JOIN", "GROUP BY", "aggregate function"],
+        "concepts": ["basic queries", "filtering", "relationships", "aggregation"]
+      },
+      "intermediate": {
+        "topics": ["subqueries", "indexing", "optimization"],
+        "keywords": ["subquery", "index", "execution plan", "query optimization", "CTE"],
+        "concepts": ["query optimization", "database design", "window functions"]
+      },
+      "advanced": {
+        "topics": ["performance", "tuning", "analytics"],
+        "keywords": ["partitioning", "materialized view", "columnar storage", "analytics functions"],
+        "concepts": ["query execution", "performance tuning", "big data analytics"]
+      }
+    }
+  },
+  "frontend_developer": {
+    "javascript": {
+      "beginner": {
+        "topics": ["dom", "events", "css"],
+        "keywords": ["DOM", "event listener", "CSS selector", "element", "class", "id", "style"],
+        "concepts": ["DOM manipulation", "event handling", "CSS styling"]
+      },
+      "intermediate": {
+        "topics": ["frameworks", "state_management", "components"],
+        "keywords": ["React", "Vue", "Angular", "state", "props", "component", "lifecycle"],
+        "concepts": ["component-based architecture", "state management", "virtual DOM"]
+      },
+      "advanced": {
+        "topics": ["performance", "optimization", "advanced_patterns"],
+        "keywords": ["code splitting", "lazy loading", "memoization", "hooks", "render optimization"],
+        "concepts": ["performance optimization", "advanced component patterns", "testing"]
+      }
+    },
+    "typescript": {
+      "beginner": {
+        "topics": ["types", "interfaces", "classes"],
+        "keywords": ["type", "interface", "class", "property", "method", "annotation"],
+        "concepts": ["type safety", "static typing", "object-oriented programming"]
+      },
+      "intermediate": {
+        "topics": ["generics", "decorators", "modules"],
+        "keywords": ["generic", "decorator", "module", "namespace", "type guard", "utility types"],
+        "concepts": ["generic programming", "advanced types", "module system"]
+      },
+      "advanced": {
+        "topics": ["advanced_types", "metaprogramming", "performance"],
+        "keywords": ["conditional types", "mapped types", "template literal types", "performance"],
+        "concepts": ["type system mastery", "advanced patterns", "optimization"]
+      }
+    }
+  },
+  "backend_developer": {
+    "python": {
+      "beginner": {
+        "topics": ["apis", "routing", "databases"],
+        "keywords": ["Flask", "Django", "route", "endpoint", "database", "ORM"],
+        "concepts": ["REST APIs", "routing", "database connections"]
+      },
+      "intermediate": {
+        "topics": ["authentication", "caching", "testing"],
+        "keywords": ["JWT", "OAuth", "Redis", "cache", "unit test", "integration test"],
+        "concepts": ["authentication/authorization", "caching strategies", "testing practices"]
+      },
+      "advanced": {
+        "topics": ["microservices", "performance", "deployment"],
+        "keywords": ["microservices", "load balancing", "Docker", "Kubernetes", "monitoring"],
+        "concepts": ["distributed systems", "scalability", "containerization"]
+      }
+    },
+    "javascript": {
+      "beginner": {
+        "topics": ["nodejs", "express", "rest"],
+        "keywords": ["Node.js", "Express", "middleware", "request", "response"],
+        "concepts": ["server-side JavaScript", "request handling", "middleware pattern"]
+      },
+      "intermediate": {
+        "topics": ["async", "databases", "apis"],
+        "keywords": ["async/await", "MongoDB", "PostgreSQL", "Elasticsearch", "GraphQL"],
+        "concepts": ["asynchronous operations", "database integration", "advanced API design"]
+      },
+      "advanced": {
+        "topics": ["performance", "scaling", "architecture"],
+        "keywords": ["clustering", "load balancer", "caching", "database optimization", "deployment"],
+        "concepts": ["high availability", "performance optimization", "system design"]
+      }
+    },
+    "java": {
+      "beginner": {
+        "topics": ["spring", "rest", "orm"],
+        "keywords": ["Spring", "Spring Boot", "REST", "Hibernate", "JPA"],
+        "concepts": ["dependency injection", "REST services", "object relational mapping"]
+      },
+      "intermediate": {
+        "topics": ["security", "testing", "databases"],
+        "keywords": ["Spring Security", "JWT", "JUnit", "Mockito", "transaction management"],
+        "concepts": ["security", "unit testing", "transaction handling"]
+      },
+      "advanced": {
+        "topics": ["microservices", "performance", "cloud"],
+        "keywords": ["Spring Cloud", "Docker", "Kubernetes", "AWS", "performance tuning"],
+        "concepts": ["microservices architecture", "cloud deployment", "optimization"]
+      }
+    }
+  },
+  "devops_engineer": {
+    "bash": {
+      "beginner": {
+        "topics": ["basics", "scripting", "file_operations"],
+        "keywords": ["script", "variable", "loop", "condition", "file operation", "command"],
+        "concepts": ["shell scripting", "file handling", "automation"]
+      },
+      "intermediate": {
+        "topics": ["system_administration", "automation", "monitoring"],
+        "keywords": ["service management", "process monitoring", "log analysis", "automation scripts"],
+        "concepts": ["system administration", "monitoring", "log processing"]
+      },
+      "advanced": {
+        "topics": ["infrastructure", "security", "optimization"],
+        "keywords": ["security hardening", "performance tuning", "infrastructure automation"],
+        "concepts": ["security practices", "optimization", "complex automation"]
+      }
+    },
+    "python": {
+      "beginner": {
+        "topics": ["automation", "scripting", "system_admin"],
+        "keywords": ["subprocess", "os module", "file operations", "automation script"],
+        "concepts": ["system automation", "scripting", "file handling"]
+      },
+      "intermediate": {
+        "topics": ["infrastructure", "monitoring", "deployment"],
+        "keywords": ["Ansible", "Terraform", "monitoring tools", "deployment automation"],
+        "concepts": ["infrastructure as code", "configuration management", "monitoring"]
+      },
+      "advanced": {
+        "topics": ["cloud", "optimization", "security"],
+        "keywords": ["cloud APIs", "container orchestration", "security automation", "performance optimization"],
+        "concepts": ["cloud infrastructure", "advanced automation", "security"]
+      }
+    }
+  },
+  "full_stack_developer": {
+    "javascript": {
+      "beginner": {
+        "topics": ["frontend", "backend", "databases"],
+        "keywords": ["React", "Node.js", "MongoDB", "routing", "components"],
+        "concepts": ["client-server architecture", "full-stack development", "database integration"]
+      },
+      "intermediate": {
+        "topics": ["apis", "authentication", "deployment"],
+        "keywords": ["REST API", "JWT", "Docker", "CI/CD", "testing"],
+        "concepts": ["API design", "security", "deployment strategies"]
+      },
+      "advanced": {
+        "topics": ["scalability", "performance", "architecture"],
+        "keywords": ["microservices", "caching", "database optimization", "load balancing"],
+        "concepts": ["system design", "scalability", "performance optimization"]
+      }
+    },
+    "python": {
+      "beginner": {
+        "topics": ["frontend", "backend", "databases"],
+        "keywords": ["Django/Flask", "React", "PostgreSQL", "REST", "HTML/CSS"],
+        "concepts": ["web application structure", "template rendering", "database design"]
+      },
+      "intermediate": {
+        "topics": ["apis", "authentication", "testing"],
+        "keywords": ["Django REST", "JWT", "Celery", "pytest", "Docker"],
+        "concepts": ["API development", "async tasks", "testing practices"]
+      },
+      "advanced": {
+        "topics": ["performance", "scaling", "architecture"],
+        "keywords": ["caching", "load balancing", "database sharding", "monitoring"],
+        "concepts": ["distributed systems", "optimization", "deployment"]
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Interview Practice</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">🤖</span>
+        <span>Resume AI Pro</span>
+      </a>
+      <nav class="topnav">
+        <a href="index.html">Dashboard</a>
+        <a href="interview.html" class="active">AI Interview</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <button class="btn ghost" id="authToggleBtn">Sign In</button>
+      <button class="theme-toggle btn ghost" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="page-shell interview-shell">
+    <section class="card glass-card interview-sidebar">
+      <div class="section-title">
+        <h2>Interview Control</h2>
+      </div>
+      <label>Select Language</label>
+      <select id="languageSelect" class="input-field">
+        <option>JavaScript</option>
+        <option>Python</option>
+        <option>Java</option>
+        <option>C++</option>
+        <option>C#</option>
+        <option>SQL</option>
+      </select>
+      <div class="sidebar-stat">
+        <span>Questions</span>
+        <strong id="questionCount">0</strong>
+      </div>
+      <div class="sidebar-stat">
+        <span>Current Session</span>
+        <strong id="sessionStatus">waiting</strong>
+      </div>
+      <button class="btn primary" id="newSessionBtn">Start New Session</button>
+      <button class="btn secondary" id="downloadTranscriptBtn">Download Transcript</button>
+      <p class="sidebar-note">Each answer is evaluated by AI and saved for future review.</p>
+    </section>
+
+    <section class="chat-container glass-card">
+      <div class="section-title chat-title">
+        <div>
+          <h2>AI Interview Chat</h2>
+          <p>Answer questions, get feedback, and build confidence.</p>
+        </div>
+        <div id="currentQuestionDisplay" class="question-pill">Select a language to load questions.</div>
+      </div>
+      <div class="chat-window" id="chatWindow"></div>
+      <div class="chat-input-row">
+        <textarea id="answerInput" class="message-input" rows="4" placeholder="Type your answer and press Send..."></textarea>
+        <button class="btn primary" id="sendAnswerBtn">Send</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Interactive interview practice powered by AI.</p>
+  </footer>
+
+  <div class="modal-overlay hidden" id="authModal">
+    <div class="modal-panel glass-card">
+      <button class="close-button" id="closeAuthModal">✕</button>
+      <div class="modal-tabs">
+        <button class="tab active" data-mode="login">Sign In</button>
+        <button class="tab" data-mode="signup">Sign Up</button>
+      </div>
+      <form id="authForm">
+        <label>Email</label>
+        <input type="email" id="authEmail" placeholder="you@example.com" required>
+        <label>Password</label>
+        <input type="password" id="authPassword" placeholder="Strong password" required>
+        <button type="submit" class="btn primary" id="authSubmit">Continue</button>
+        <p class="modal-note" id="authHelper">Need an account? Sign up now.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-toast hidden" id="toastMessage"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <span style="font-size: 1.8rem;">🤖</span>
+                <span>AI Copilot</span>
+            </a>
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="interview.html" style="opacity: 0.8;">AI Interview</a>
+                <div class="nav-divider"></div>
+                <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="height: 100vh; display: flex; flex-direction: column; padding: 2rem;">
+        <div class="container" style="flex: 1; display: flex; flex-direction: column; max-width: 900px;">
+            <!-- Page Header -->
+            <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 style="font-size: 2rem; margin-bottom: 0.25rem;">🎤 AI Interview Session</h1>
+                    <p style="color: var(--text-secondary);">Practice your interview skills with our AI interviewer</p>
+                </div>
+                <div class="flex" style="gap: 1rem;">
+                    <button class="btn btn-secondary" onclick="Interview.downloadTranscript()">📥 Transcript</button>
+                    <button class="btn btn-danger" onclick="Interview.endSession()">End</button>
+                </div>
+            </div>
+
+            <!-- Chat Container -->
+            <div class="chat-container" style="flex: 1; margin-bottom: 1rem;">
+                <!-- Messages Area -->
+                <div class="messages-area">
+                    <!-- Initial message -->
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <div class="input-group">
+                        <textarea 
+                            class="message-input" 
+                            placeholder="Type your answer here... (Press Enter to send, Shift+Enter for new line)"
+                        ></textarea>
+                        <button class="btn btn-primary" onclick="Interview.sendMessage()" style="height: fit-content;">
+                            Send 🚀
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Session Info -->
+            <div style="padding: 1rem; background: var(--bg-secondary); border-radius: 8px; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+                💡 Tip: Be clear, concise, and professional in your responses. This helps practice real interview skills.
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 AI Resume Analyzer. Interview Practice Session.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+
